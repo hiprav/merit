@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Merit Services | Your next chapter starts here",
-  description: "Personal guidance for students ready to study further, go further, and make somewhere new feel like home.",
+  title: "Merit India | Study Abroad & Australian Migration Consultants in Mumbai",
+  description: "Explore study abroad opportunities in Australia, New Zealand, USA, UK, Canada and South Korea with Merit India. Get personalised education and Australian migration guidance in Mumbai.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

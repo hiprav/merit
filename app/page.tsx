@@ -5,77 +5,114 @@ import { FormEvent, useState } from "react";
 
 const destinations = [
   {
-    id: "india",
-    number: "01",
-    name: "India",
-    kicker: "Home base",
-    title: "Start close to home. Think beyond borders.",
-    description:
-      "Build the academic foundation, confidence, and clarity you need before taking your next big step abroad.",
-    image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=85",
-    tags: ["Foundation", "Career planning", "IELTS & PTE"],
-    process: ["Profile and course counselling", "University or institute application", "Offer letter and financial planning", "Visa preparation and departure support"],
-  },
-  {
     id: "australia",
-    number: "02",
+    number: "01",
     name: "Australia",
-    kicker: "Our speciality",
-    title: "A brighter route to your global career.",
+    title: "Build your global career.",
     description:
-      "Find practical courses, world-class campuses, and a student experience designed around your future, not just your next offer letter.",
+      "Explore recognised universities, industry-focused programs and post-study pathways.",
     image:
       "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1600&q=85",
-    tags: ["VET & TAFE", "Higher education", "Student visa"],
-    process: ["Course and campus shortlisting", "Application and document review", "Offer acceptance and OSHC", "Subclass 500 visa and pre-departure"],
+    tags: ["Undergraduate", "Postgraduate", "Research"],
+    process: [
+      "Profile and course counselling",
+      "University application",
+      "Offer acceptance and OSHC",
+      "Student visa and departure support",
+    ],
   },
   {
-    id: "america",
-    number: "03",
-    name: "America",
-    kicker: "Big opportunities",
-    title: "Go where your ambition gets room to grow.",
+    id: "new-zealand",
+    number: "02",
+    name: "New Zealand",
+    title: "Learn in a welcoming environment.",
     description:
-      "Explore flexible programs, ambitious communities, and a clear application strategy for the United States.",
+      "Find practical learning, quality education and internationally recognised qualifications.",
+    image:
+      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1600&q=85",
+    tags: ["Diploma", "Undergraduate", "Postgraduate"],
+    process: [
+      "Academic profile assessment",
+      "Course and institution selection",
+      "Admission application",
+      "Visa and pre-departure guidance",
+    ],
+  },
+  {
+    id: "usa",
+    number: "03",
+    name: "USA",
+    title: "Give your ambition room to grow.",
+    description:
+      "Access leading universities, innovative programs and advanced research opportunities.",
     image:
       "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=1600&q=85",
-    tags: ["STEM programs", "Scholarships", "University pathway"],
-    process: ["University and funding strategy", "Application, essays, and recommendations", "Admission decision and I-20", "F-1 visa interview and arrival planning"],
+    tags: ["Undergraduate", "Masters", "Research"],
+    process: [
+      "University and funding strategy",
+      "Application essays and documents",
+      "Admission decision and I-20",
+      "F-1 visa and arrival planning",
+    ],
   },
   {
-    id: "germany",
+    id: "uk",
     number: "04",
-    name: "Germany",
-    kicker: "Future-focused",
-    title: "Learn in the engine room of Europe.",
+    name: "UK",
+    title: "A qualification with global reach.",
     description:
-      "Make an informed move into a culture of research, innovation, and industry-led education.",
+      "Pursue recognised qualifications and specialised courses across leading institutions.",
     image:
-      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1600&q=85",
-    tags: ["Public universities", "Research", "Engineering"],
-    process: ["Program and eligibility assessment", "Uni-Assist or direct application", "Admission and blocked-account guidance", "National visa and relocation support"],
+      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=85",
+    tags: ["Foundation", "Undergraduate", "Postgraduate"],
+    process: [
+      "Course and eligibility review",
+      "University application",
+      "Offer and financial planning",
+      "Student visa and arrival support",
+    ],
   },
   {
-    id: "europe",
+    id: "canada",
     number: "05",
-    name: "Europe",
-    kicker: "Many doors",
-    title: "One continent. A world of possibilities.",
+    name: "Canada",
+    title: "Study with your future in mind.",
     description:
-      "Compare study destinations across Europe and find the right balance of lifestyle, affordability, and opportunity.",
+      "Discover career-oriented programs and diverse educational opportunities.",
     image:
-      "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1600&q=85",
-    tags: ["Multi-country", "Affordable study", "Global network"],
-    process: ["Compare countries and entry rules", "Course and institution shortlisting", "Application and funding planning", "Visa, travel, and settlement guidance"],
+      "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1600&q=85",
+    tags: ["Diploma", "Undergraduate", "Postgraduate"],
+    process: [
+      "Program and college selection",
+      "Application and document review",
+      "Offer and financial planning",
+      "Study permit and departure guidance",
+    ],
+  },
+  {
+    id: "south-korea",
+    number: "06",
+    name: "South Korea",
+    title: "Study at the edge of innovation.",
+    description:
+      "Explore scholarships, English-taught programs and technology-driven opportunities.",
+    image:
+      "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1600&q=85",
+    tags: ["Undergraduate", "Postgraduate", "Scholarships"],
+    process: [
+      "University and scholarship search",
+      "Eligibility and application preparation",
+      "Admission and funding confirmation",
+      "Visa and arrival support",
+    ],
   },
 ];
 
-const formFields = [
-  { name: "fullName", label: "Full name", type: "text", placeholder: "Your full name" },
-  { name: "whatsappNumber", label: "WhatsApp number", type: "tel", placeholder: "+91 00000 00000" },
-  { name: "email", label: "Email address", type: "email", placeholder: "you@example.com" },
-  { name: "currentCity", label: "Current city", type: "text", placeholder: "Where are you based?" },
+const fields = [
+  ["fullName", "Full name", "text", "Your full name"],
+  ["whatsappNumber", "WhatsApp number", "tel", "+91 00000 00000"],
+  ["email", "Email address", "email", "you@example.com"],
+  ["currentCity", "Current city", "text", "Where are you based?"],
 ];
 
 type FormState = Record<string, string>;
@@ -83,15 +120,17 @@ type FormState = Record<string, string>;
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDestination, setActiveDestination] = useState("");
-  const [selectedDestination, setSelectedDestination] = useState<(typeof destinations)[number] | null>(null);
+  const [selectedDestination, setSelectedDestination] = useState<
+    (typeof destinations)[number] | null
+  >(null);
   const [form, setForm] = useState<FormState>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
 
-  const updateField = (name: string, value: string) => {
+  const update = (name: string, value: string) =>
     setForm((current) => ({ ...current, [name]: value }));
-  };
-
-  const submitEnquiry = async (event: FormEvent<HTMLFormElement>) => {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
     try {
@@ -100,30 +139,60 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!response.ok) throw new Error("Unable to submit");
+      if (!response.ok) throw new Error();
       setForm({});
       setStatus("success");
     } catch {
       setStatus("error");
     }
-  };
+  }
 
   return (
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Merit Services home">
-          <Image src="/merit-logo.webp" alt="Merit Services" width={178} height={52} priority />
+          <Image
+            src="/merit-logo.webp"
+            alt="Merit Services"
+            width={178}
+            height={52}
+            priority
+          />
         </a>
-        <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+        <nav
+          className={`main-nav ${menuOpen ? "is-open" : ""}`}
+          aria-label="Main navigation"
+        >
           {destinations.map((destination) => (
-            <a className={activeDestination === destination.id ? "active" : ""} key={destination.id} href={`#${destination.id}`} onClick={() => { setActiveDestination(destination.id); setMenuOpen(false); }}>
+            <a
+              className={activeDestination === destination.id ? "active" : ""}
+              key={destination.id}
+              href={`#${destination.id}`}
+              onClick={() => {
+                setActiveDestination(destination.id);
+                setMenuOpen(false);
+              }}
+            >
               <span>{destination.name}</span>
             </a>
           ))}
-          <a className="nav-button" href="#enquiry" onClick={() => setMenuOpen(false)}>Plan your move <span>↗</span></a>
+          <a
+            className="nav-button"
+            href="#enquiry"
+            onClick={() => setMenuOpen(false)}
+          >
+            Free consultation <span>↗</span>
+          </a>
         </nav>
-        <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          <span /><span />
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span />
+          <span />
         </button>
       </header>
 
@@ -131,47 +200,444 @@ export default function Home() {
         <div className="hero-orbit orbit-one" />
         <div className="hero-orbit orbit-two" />
         <div className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-line" /> Your next chapter starts here</p>
-          <h1>Make your<br /><em>move</em> matter.</h1>
-          <p className="hero-copy">Personal guidance for students ready to study further, go further, and make somewhere new feel like home.</p>
+          <p className="eyebrow">
+            <span className="eyebrow-line" /> Merit Education &amp; Migration
+            Services
+          </p>
+          <h1>
+            Your global
+            <br />
+            <em>journey</em> starts here.
+          </h1>
+          <p className="hero-copy">
+            Study abroad, explore opportunities, and build your future with
+            personalised education and migration guidance.
+          </p>
           <div className="hero-actions">
-            <a className="button button-dark" href="#destinations">Explore destinations <span>↓</span></a>
-            <a className="text-link" href="#enquiry">Talk to an advisor <span>↗</span></a>
+            <a className="button button-dark" href="#destinations">
+              Explore destinations <span>↓</span>
+            </a>
+            <a className="text-link" href="#enquiry">
+              Free profile assessment <span>↗</span>
+            </a>
           </div>
         </div>
-        <div className="hero-note"><span>Scroll to explore</span><span className="scroll-line" /></div>
-        <div className="hero-stamp"><span>Est.</span><strong>2016</strong><span>Global education<br />advisors</span></div>
+        <div className="hero-note">
+          <span>Scroll to explore</span>
+          <span className="scroll-line" />
+        </div>
+        <div className="hero-stamp">
+          <span>Est.</span>
+          <strong>2017</strong>
+          <span>
+            Education &amp;
+            <br />
+            migration
+          </span>
+        </div>
       </section>
 
       <section className="intro section-pad">
-        <div className="section-label">01 / The Merit approach</div>
+        <div className="section-label">01 / About Merit</div>
         <div className="intro-grid">
-          <h2>More than an application.<br /><span>A plan for your life.</span></h2>
-          <div><p>Choosing where to study can feel like a lot. We make it feel possible. Our advisors listen first, then bring the right course, country, and next step into focus.</p><a className="text-link" href="#enquiry">Meet your future <span>↗</span></a></div>
+          <h2>
+            Your trusted partner
+            <br />
+            <span>in education &amp; migration.</span>
+          </h2>
+          <div>
+            <p>
+              Established in 2017, Merit helps students and individuals achieve
+              their global aspirations through clear advice, professional
+              support, and a personalised plan for the next step.
+            </p>
+            <a className="text-link" href="#enquiry">
+              Get your profile assessed <span>↗</span>
+            </a>
+          </div>
         </div>
-        <div className="stats-row"><div><strong>10<span>+</span></strong><small>Years of experience</small></div><div><strong>12<span>k</span></strong><small>Students guided</small></div><div><strong>94<span>%</span></strong><small>Visa success rate</small></div><div className="stats-aside">Thoughtful advice.<br />Real outcomes.</div></div>
+        <div className="stats-row">
+          <div>
+            <strong>2017</strong>
+            <small>Merit established</small>
+          </div>
+          <div>
+            <strong>06</strong>
+            <small>Study destinations</small>
+          </div>
+          <div>
+            <strong>1:1</strong>
+            <small>Personal guidance</small>
+          </div>
+          <div className="stats-aside">
+            Study.
+            <br />
+            Work. Migrate.
+          </div>
+        </div>
       </section>
 
       <section className="destination-section" id="destinations">
-        <div className="section-pad destination-heading"><div className="section-label">02 / Find your direction</div><h2>Where will<br /><em>you</em> go?</h2><p>Every destination opens a different door. Explore the places where your ambitions can take shape.</p></div>
+        <div className="section-pad destination-heading">
+          <div className="section-label">02 / Study abroad</div>
+          <h2>
+            Six destinations.
+            <br />
+            <em>Endless</em> opportunities.
+          </h2>
+          <p>
+            Discover international education across some of the world&apos;s
+            leading study destinations.
+          </p>
+        </div>
         <div className="destination-list">
           {destinations.map((destination) => (
-            <article className="destination-card" id={destination.id} key={destination.id}>
-              <div className="destination-image" style={{ backgroundImage: `url(${destination.image})` }}><span className="card-number">{destination.number}</span><span className="card-kicker">{destination.kicker}</span></div>
-              <div className="destination-copy"><h3>{destination.name}</h3><h4>{destination.title}</h4><p>{destination.description}</p><div className="tag-list">{destination.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><button className="circle-arrow" type="button" onClick={() => setSelectedDestination(destination)} aria-label={`View the study process for ${destination.name}`}>↗</button></div>
+            <article
+              className="destination-card"
+              id={destination.id}
+              key={destination.id}
+            >
+              <div
+                className="destination-image"
+                style={{ backgroundImage: `url(${destination.image})` }}
+              >
+                <span className="card-number">{destination.number}</span>
+                <span className="card-kicker">Study in {destination.name}</span>
+              </div>
+              <div className="destination-copy">
+                <h3>{destination.name}</h3>
+                <h4>{destination.title}</h4>
+                <p>{destination.description}</p>
+                <div className="tag-list">
+                  {destination.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <button
+                  className="circle-arrow"
+                  type="button"
+                  onClick={() => setSelectedDestination(destination)}
+                  aria-label={`View the study process for ${destination.name}`}
+                >
+                  ↗
+                </button>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="pathway section-pad"><div className="section-label">03 / Your pathway</div><div className="pathway-grid"><h2>Clarity at<br />every <em>step.</em></h2><div className="steps"><div className="step"><span>01</span><div><h3>Discover</h3><p>We learn about your goals, strengths, and the life you want to build.</p></div></div><div className="step"><span>02</span><div><h3>Design</h3><p>We shape a realistic study plan around your course, budget, and destination.</p></div></div><div className="step"><span>03</span><div><h3>Depart</h3><p>We stay beside you through applications, visas, and your first day abroad.</p></div></div></div></div></section>
+      <section className="pathway section-pad">
+        <div className="section-label">03 / Your pathway</div>
+        <div className="pathway-grid">
+          <h2>
+            Clarity at
+            <br />
+            every <em>step.</em>
+          </h2>
+          <div className="steps">
+            <div className="step">
+              <span>01</span>
+              <div>
+                <h3>Free profile assessment</h3>
+                <p>
+                  Understand your eligibility, academic options, and next best
+                  step.
+                </p>
+              </div>
+            </div>
+            <div className="step">
+              <span>02</span>
+              <div>
+                <h3>Country &amp; university selection</h3>
+                <p>
+                  Identify suitable destinations, courses, and institutions.
+                </p>
+              </div>
+            </div>
+            <div className="step">
+              <span>03</span>
+              <div>
+                <h3>Admission to arrival</h3>
+                <p>
+                  We support applications, offers, visas, and pre-departure
+                  planning.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section className="enquiry section-pad" id="enquiry"><div className="enquiry-intro"><div className="section-label">04 / Let&apos;s talk</div><h2>Tell us where<br /><em>you&apos;re headed.</em></h2><p>Share a few details and one of our advisors will be in touch within one business day.</p><div className="enquiry-contact"><span>Prefer WhatsApp?</span><a href="https://wa.me/919999999999">+91 99999 99999 <span>↗</span></a></div></div><form className="enquiry-form" onSubmit={submitEnquiry}><div className="form-grid">{formFields.map((field) => <label key={field.name}>{field.label}<input required name={field.name} type={field.type} placeholder={field.placeholder} value={form[field.name] ?? ""} onChange={(event) => updateField(field.name, event.target.value)} /></label>)}<label>{"Highest academic qualification"}<select required name="highestAcademicQualification" value={form.highestAcademicQualification ?? ""} onChange={(event) => updateField("highestAcademicQualification", event.target.value)}><option value="">Select qualification</option><option>Higher Secondary / 12th</option><option>Diploma</option><option>Bachelor&apos;s degree</option><option>Master&apos;s degree</option><option>Other</option></select></label><label>Preferred study level<select required name="preferredStudyLevel" value={form.preferredStudyLevel ?? ""} onChange={(event) => updateField("preferredStudyLevel", event.target.value)}><option value="">Select study level</option><option>Vocational / TAFE</option><option>Bachelor&apos;s</option><option>Master&apos;s</option><option>PhD / Research</option><option>English language</option></select></label><label>Preferred intake<select required name="preferredIntake" value={form.preferredIntake ?? ""} onChange={(event) => updateField("preferredIntake", event.target.value)}><option value="">Select intake</option><option>January - March</option><option>April - June</option><option>July - September</option><option>October - December</option><option>Not sure yet</option></select></label></div><button className="button button-coral" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Start the conversation ↗"}</button>{status === "success" && <p className="form-message success">Thank you. Your enquiry is on its way.</p>}{status === "error" && <p className="form-message error">Something went wrong. Please try again or contact us on WhatsApp.</p>}</form></section>
+      <section className="migration section-pad">
+        <div className="section-label">04 / Australian migration</div>
+        <div className="migration-heading">
+          <h2>
+            Your pathway
+            <br />
+            to <em>Australia.</em>
+          </h2>
+          <p>
+            Whether you are visiting, reuniting with family, or exploring
+            permanent residency, Merit helps you understand your visa options
+            and requirements.
+          </p>
+        </div>
+        <div className="migration-grid">
+          {[
+            ["General Skilled Migration", "189, 190 & 491"],
+            ["Employer-Sponsored Visas", "482, 186 & 494"],
+            ["Partner Visas", "309/100 & 820/801"],
+            ["Visitor Visas", "600"],
+            ["Temporary Graduate", "485"],
+            ["Skills Assessments", "Relevant authorities"],
+          ].map(([name, category]) => (
+            <div className="migration-card" key={name}>
+              <span>↗</span>
+              <strong>{name}</strong>
+              <small>{category}</small>
+            </div>
+          ))}
+        </div>
+        <a className="button button-dark" href="#enquiry">
+          Discuss your migration options <span>↗</span>
+        </a>
+      </section>
 
-      <section className="office-section section-pad" id="contact"><div className="office-card"><div className="office-details"><div className="office-detail"><span className="contact-icon" aria-hidden="true">⌖</span><div><strong>Our office</strong><p>Raheja Excelsior, Near AC Market,<br />Tardeo, Mumbai Maharashtra 400034</p><a href="https://www.google.com/maps/search/?api=1&query=Raheja+Excelsior+Near+AC+Market+Tardeo+Mumbai" target="_blank" rel="noreferrer">Get directions ↗</a></div></div><div className="office-detail"><span className="contact-icon" aria-hidden="true">⌕</span><div><strong>Call us</strong><a href="tel:+919326746910">+91 9326746910</a></div></div><div className="office-detail"><span className="contact-icon" aria-hidden="true">✉</span><div><strong>Email us</strong><a href="mailto:hipravwaghela1579@gmail.com">hipravwaghela1579@gmail.com</a></div></div></div><div className="map-frame"><iframe title="Merit Services office location" src="https://www.google.com/maps?q=Raheja%20Excelsior%2C%20Near%20AC%20Market%2C%20Tardeo%2C%20Mumbai%20400034&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div></section>
+      <section className="enquiry section-pad" id="enquiry">
+        <div className="enquiry-intro">
+          <div className="section-label">05 / Let&apos;s talk</div>
+          <h2>
+            Ready to take
+            <br />
+            <em>the next step?</em>
+          </h2>
+          <p>
+            Your international future starts with the right guidance. Share your
+            profile and our team will help you explore your options.
+          </p>
+          <div className="enquiry-contact">
+            <span>Prefer WhatsApp?</span>
+            <a href="https://wa.me/919082494191">
+              +91 9082494191 <span>↗</span>
+            </a>
+          </div>
+        </div>
+        <form className="enquiry-form" onSubmit={submit}>
+          <div className="form-grid">
+            {fields.map(([name, label, type, placeholder]) => (
+              <label key={name}>
+                {label}
+                <input
+                  required
+                  name={name}
+                  type={type}
+                  placeholder={placeholder}
+                  value={form[name] ?? ""}
+                  onChange={(event) => update(name, event.target.value)}
+                />
+              </label>
+            ))}
+            <label>
+              Highest academic qualification
+              <select
+                required
+                name="highestAcademicQualification"
+                value={form.highestAcademicQualification ?? ""}
+                onChange={(event) =>
+                  update("highestAcademicQualification", event.target.value)
+                }
+              >
+                <option value="">Select qualification</option>
+                <option>Higher Secondary / 12th</option>
+                <option>Diploma</option>
+                <option>Bachelor&apos;s degree</option>
+                <option>Master&apos;s degree</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Preferred study level
+              <select
+                required
+                name="preferredStudyLevel"
+                value={form.preferredStudyLevel ?? ""}
+                onChange={(event) =>
+                  update("preferredStudyLevel", event.target.value)
+                }
+              >
+                <option value="">Select study level</option>
+                <option>Vocational / TAFE</option>
+                <option>Bachelor&apos;s</option>
+                <option>Master&apos;s</option>
+                <option>PhD / Research</option>
+              </select>
+            </label>
+            <label>
+              Preferred intake
+              <select
+                required
+                name="preferredIntake"
+                value={form.preferredIntake ?? ""}
+                onChange={(event) =>
+                  update("preferredIntake", event.target.value)
+                }
+              >
+                <option value="">Select intake</option>
+                <option>January - March</option>
+                <option>April - June</option>
+                <option>July - September</option>
+                <option>October - December</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <button
+            className="button button-coral"
+            type="submit"
+            disabled={status === "sending"}
+          >
+            {status === "sending" ? "Sending..." : "Book a free consultation ↗"}
+          </button>
+          {status === "success" && (
+            <p className="form-message success">
+              Thank you. Your enquiry is on its way.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="form-message error">
+              Something went wrong. Please try again or contact us on WhatsApp.
+            </p>
+          )}
+        </form>
+      </section>
 
-      <footer className="site-footer"><div className="footer-top"><Image src="/merit-logo.webp" alt="Merit Services" width={150} height={44} /><p>Helping ambitious students<br />find their way forward.</p><a className="footer-arrow" href="#top">Back to top ↑</a></div><div className="footer-bottom"><span>© 2026 Merit Services. All rights reserved.</span><span>Made for the next chapter.</span></div></footer>
-      {selectedDestination && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedDestination(null)}><section className="country-modal" role="dialog" aria-modal="true" aria-labelledby="country-modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelectedDestination(null)} aria-label="Close country details">×</button><p className="section-label">Study abroad process</p><h2 id="country-modal-title">Study in <em>{selectedDestination.name}</em></h2><p className="modal-summary">A clear, guided route from your first conversation to your first day in {selectedDestination.name}.</p><ol className="modal-process">{selectedDestination.process.map((step, index) => <li key={step}><span>0{index + 1}</span><strong>{step}</strong></li>)}</ol><a className="button button-dark" href="#enquiry" onClick={() => setSelectedDestination(null)}>Talk to an advisor <span>↗</span></a></section></div>}
+      <section className="office-section section-pad" id="contact">
+        <div className="office-card">
+          <div className="office-details">
+            <div className="office-detail">
+              <span className="contact-icon" aria-hidden="true">
+                ⌖
+              </span>
+              <div>
+                <strong>Mumbai office</strong>
+                <p>
+                  101, Icon Bellevue, Ramdas Sutrale Marg,
+                  <br />
+                  Opp. ICICI Bank, Borivali West,
+                  <br />
+                  Mumbai, Maharashtra - 400092
+                </p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=101+Icon+Bellevue+Ramdas+Sutrale+Marg+Borivali+West+Mumbai+400092"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get directions ↗
+                </a>
+              </div>
+            </div>
+            <div className="office-detail">
+              <span className="contact-icon" aria-hidden="true">
+                ⌕
+              </span>
+              <div>
+                <strong>Call us</strong>
+                <a href="tel:+919082494191">+91 9082494191</a>
+              </div>
+            </div>
+            <div className="office-detail">
+              <span className="contact-icon" aria-hidden="true">
+                ✉
+              </span>
+              <div>
+                <strong>Email us</strong>
+                <a href="mailto:india@meritservices.com.au">
+                  india@meritservices.com.au
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="map-frame">
+            <iframe
+              title="Merit Education and Migration Services Mumbai office"
+              src="https://www.google.com/maps?q=101%20Icon%20Bellevue%2C%20Ramdas%20Sutrale%20Marg%2C%20Borivali%20West%2C%20Mumbai%20400092&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-top">
+          <Image
+            src="/merit-logo.webp"
+            alt="Merit Services"
+            width={150}
+            height={44}
+          />
+          <p>
+            Education &amp; Migration Services
+            <br />
+            Study · Work · Migrate
+          </p>
+          <a className="footer-arrow" href="#top">
+            Back to top ↑
+          </a>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 Merit Education &amp; Migration Services.</span>
+          <span>All rights reserved.</span>
+        </div>
+      </footer>
+      {selectedDestination && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={() => setSelectedDestination(null)}
+        >
+          <section
+            className="country-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="country-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              type="button"
+              onClick={() => setSelectedDestination(null)}
+              aria-label="Close country details"
+            >
+              ×
+            </button>
+            <p className="section-label">Study abroad process</p>
+            <h2 id="country-modal-title">
+              Study in <em>{selectedDestination.name}</em>
+            </h2>
+            <p className="modal-summary">
+              A clear, guided route from your first conversation to your first
+              day in {selectedDestination.name}.
+            </p>
+            <ol className="modal-process">
+              {selectedDestination.process.map((step, index) => (
+                <li key={step}>
+                  <span>0{index + 1}</span>
+                  <strong>{step}</strong>
+                </li>
+              ))}
+            </ol>
+            <a
+              className="button button-dark"
+              href="#enquiry"
+              onClick={() => setSelectedDestination(null)}
+            >
+              Talk to an advisor <span>↗</span>
+            </a>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
