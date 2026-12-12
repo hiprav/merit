@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 const destinations = [
@@ -176,6 +177,9 @@ export default function Home() {
               <span>{destination.name}</span>
             </a>
           ))}
+          <Link className="nav-contact" href="/contact" onClick={() => setMenuOpen(false)}>
+            <span>Contact us</span>
+          </Link>
           <a
             className="nav-button"
             href="#enquiry"
@@ -226,7 +230,7 @@ export default function Home() {
           <span>Scroll to explore</span>
           <span className="scroll-line" />
         </div>
-        <div className="hero-stamp">
+        {/* <div className="hero-stamp">
           <span>Est.</span>
           <strong>2017</strong>
           <span>
@@ -234,7 +238,7 @@ export default function Home() {
             <br />
             migration
           </span>
-        </div>
+        </div> */}
       </section>
 
       <section className="intro section-pad">
@@ -245,15 +249,38 @@ export default function Home() {
             <br />
             <span>in education &amp; migration.</span>
           </h2>
-          <div>
+          <div className="about-copy">
             <p>
-              Established in 2017, Merit helps students and individuals achieve
-              their global aspirations through clear advice, professional
-              support, and a personalised plan for the next step.
+              Established in 2017, Merit Education &amp; Migration Services is
+              an international education and migration consultancy specialising
+              in Study Abroad Services and Australian Migration, committed to
+              helping students and individuals achieve their global aspirations.
             </p>
-            <a className="text-link" href="#enquiry">
+            <p>
+              Through our India office in Mumbai, we provide comprehensive
+              overseas education services across Australia, New Zealand, USA,
+              UK, Canada and South Korea. From personalised education
+              counselling and university selection to admission assistance,
+              scholarship guidance and student visa applications, we support
+              students at every stage of their international education journey.
+            </p>
+            <p>
+              We specialise in Australian Migration Services, backed by the
+              expertise of our Registered Migration Agents (MARA), providing
+              professional guidance across skilled migration, permanent
+              residency, employer-sponsored visas, partner visas, visitor visas
+              and other Australian visa pathways in accordance with Australian
+              immigration laws and regulations.
+            </p>
+            <p>
+              With years of industry experience, a personalised approach,
+              transparent communication and professional expertise, we are
+              dedicated to helping our clients make informed decisions and
+              achieve their education and migration goals.
+            </p>
+            {/* <a className="text-link" href="#enquiry">
               Get your profile assessed <span>↗</span>
-            </a>
+            </a> */}
           </div>
         </div>
         <div className="stats-row">
@@ -329,43 +356,53 @@ export default function Home() {
 
       <section className="pathway section-pad">
         <div className="section-label">03 / Your pathway</div>
-        <div className="pathway-grid">
+        <div className="pathway-heading">
           <h2>
-            Clarity at
-            <br />
-            every <em>step.</em>
+            Clarity at every <em>step.</em>
           </h2>
-          <div className="steps">
-            <div className="step">
-              <span>01</span>
+          <p>Six simple steps towards your future.</p>
+        </div>
+        <div className="steps">
+          {[
+            [
+              "01",
+              "Free profile assessment",
+              "Understand your eligibility and academic options.",
+            ],
+            [
+              "02",
+              "Country & university selection",
+              "Identify suitable destinations and courses.",
+            ],
+            [
+              "03",
+              "Admission application",
+              "Prepare and submit your university applications.",
+            ],
+            [
+              "04",
+              "Receive your offer",
+              "Review your offer and complete admission requirements.",
+            ],
+            [
+              "05",
+              "Visa application",
+              "Prepare the required documents for your student visa.",
+            ],
+            [
+              "06",
+              "Begin your global journey",
+              "Receive pre-departure guidance and prepare for your studies.",
+            ],
+          ].map(([number, title, description]) => (
+            <div className="step" key={number}>
+              <span>{number}</span>
               <div>
-                <h3>Free profile assessment</h3>
-                <p>
-                  Understand your eligibility, academic options, and next best
-                  step.
-                </p>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </div>
             </div>
-            <div className="step">
-              <span>02</span>
-              <div>
-                <h3>Country &amp; university selection</h3>
-                <p>
-                  Identify suitable destinations, courses, and institutions.
-                </p>
-              </div>
-            </div>
-            <div className="step">
-              <span>03</span>
-              <div>
-                <h3>Admission to arrival</h3>
-                <p>
-                  We support applications, offers, visas, and pre-departure
-                  planning.
-                </p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
