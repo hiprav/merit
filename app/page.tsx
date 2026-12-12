@@ -109,6 +109,45 @@ const destinations = [
   },
 ];
 
+const countryGuides: Record<string, { intakes: string; sections: { title: string; items: string[] }[] }> = {
+  australia: { intakes: "February & July", sections: [
+    { title: "Basic admission requirements", items: ["12th Standard for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "IELTS, PTE or accepted equivalent", "Course-specific academic requirements"] },
+    { title: "Admission document checklist", items: ["Valid passport", "Academic transcripts and certificates", "English language test results", "Statement of Purpose, if required", "Resume and recommendation letters, if required"] },
+    { title: "Student visa requirements - Subclass 500", items: ["Confirmation of Enrolment (CoE)", "Overseas Student Health Cover (OSHC)", "Genuine Student (GS) requirement", "Evidence of financial capacity, as applicable", "Health and character requirements"] },
+    { title: "Scholarship opportunities", items: ["University scholarships", "Academic merit-based scholarships", "Course-specific scholarships"] },
+  ] },
+  uk: { intakes: "January, May & September", sections: [
+    { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "University-specific academic grades", "IELTS, PTE or other accepted English language evidence", "English language exemption at eligible institutions", "Work experience for selected programmes"] },
+    { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree certificate and academic transcripts, if applicable", "English language proficiency evidence", "Statement of Purpose (SOP)", "Letters of Recommendation (LOR), where required", "Updated resume (CV), where required", "Employment and study gap documents, if applicable"] },
+    { title: "Student visa requirements - UK Student Visa", items: ["Valid passport", "Confirmation of Acceptance for Studies (CAS)", "Financial evidence for tuition fees and living expenses, where required", "Education loan or financial sponsorship documents, if applicable", "Tuberculosis (TB) test certificate, where required", "English language evidence, where required", "ATAS certificate for applicable courses", "Student visa application and Immigration Health Surcharge payment"] },
+    { title: "Scholarship opportunities", items: ["University scholarships", "Academic merit-based scholarships", "International student tuition fee discounts", "Eligible postgraduate scholarships"] },
+  ] },
+  usa: { intakes: "January & August/September; May at selected institutions", sections: [
+    { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "University-specific academic grades and GPA requirements", "IELTS, TOEFL, Duolingo or other accepted English language evidence", "SAT, ACT, GRE or GMAT, where required"] },
+    { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree certificate and academic transcripts, if applicable", "English language test results", "SAT, ACT, GRE or GMAT results, if required", "Statement of Purpose or admission essays", "Letters of Recommendation (LOR)", "Updated resume (CV), where required", "Financial documents, where required"] },
+    { title: "Student visa requirements - F-1 Visa", items: ["Valid passport", "Form I-20 issued by an SEVP-certified institution", "DS-160 confirmation page", "SEVIS I-901 fee payment receipt", "Visa application fee receipt and appointment confirmation", "Financial capacity and sponsorship evidence", "Academic qualifications and test results", "Evidence supporting temporary study intentions", "Visa interview, as required"] },
+    { title: "Scholarship opportunities", items: ["University scholarships", "Academic merit-based scholarships", "Institutional financial aid", "Graduate research assistantships", "Graduate teaching assistantships"] },
+  ] },
+  "south-korea": { intakes: "March & September", sections: [
+    { title: "Basic admission requirements", items: ["12th Standard or equivalent for bachelor's programmes", "Relevant bachelor's degree for master's programmes", "University-specific academic grades", "English language proficiency for English-taught programmes", "TOPIK proficiency for Korean-taught programmes, where required", "Admission without IELTS at selected universities, subject to eligibility"] },
+    { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Bachelor's degree certificate and academic transcripts, if applicable", "Apostilled academic certificates and transcripts, as required", "English language proficiency or TOPIK results, where applicable", "Medium of Instruction (MOI) certificate, where accepted", "Statement of Purpose (SOP) and study plan", "Letters of Recommendation (LOR), where required", "Birth certificate or family relationship documents", "Parents' identification documents", "Bank balance certificate and financial sponsorship documents"] },
+    { title: "Student visa requirements - D-2 Visa", items: ["Valid passport", "Visa application form and photographs", "Certificate of Admission (CoA)", "University business registration certificate", "Apostilled academic documents, where required", "Bank balance certificate and financial evidence", "Financial sponsorship and family relationship documents, if applicable", "Tuition fee payment receipt, where required", "Tuberculosis (TB) test certificate, where required"] },
+    { title: "Scholarship opportunities", items: ["University scholarships", "Academic merit-based scholarships", "Partial or full tuition fee scholarships, subject to eligibility", "English and Korean language proficiency-based scholarships"] },
+  ] },
+  canada: { intakes: "January, May & September", sections: [
+    { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate and diploma programmes", "Relevant bachelor's degree for postgraduate programmes", "Institution-specific academic grades", "IELTS, TOEFL, PTE or other accepted English language evidence", "Course-specific prerequisites and work experience, where required"] },
+    { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree or diploma certificates and academic transcripts", "English language proficiency results", "Statement of Purpose (SOP), where required", "Updated resume (CV), where required", "Letters of Recommendation, where required", "Employment and study gap evidence, if applicable"] },
+    { title: "Student visa requirements - Study Permit", items: ["Valid passport", "Letter of Acceptance (LOA) from a Designated Learning Institution (DLI)", "Provincial or Territorial Attestation Letter (PAL/TAL), where applicable", "Quebec Acceptance Certificate (CAQ), where applicable", "Financial evidence for tuition fees, living expenses and transportation", "Tuition fee payment or education loan evidence, if applicable", "Study plan or letter of explanation", "Biometrics and medical examination, where required", "Additional country-specific supporting documents"] },
+    { title: "Scholarship opportunities", items: ["University and college scholarships", "International student entrance scholarships", "Academic merit-based scholarships", "Graduate research funding opportunities"] },
+  ] },
+  "new-zealand": { intakes: "February/March & July; additional intakes at selected institutions", sections: [
+    { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "Institution-specific academic grades", "IELTS, PTE, TOEFL or other accepted English language evidence", "Relevant work experience for selected programmes"] },
+    { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree certificate and academic transcripts", "English language proficiency results", "Statement of Purpose (SOP), where required", "Updated resume (CV), where required", "Letters of Recommendation, where required", "Employment and study gap evidence, if applicable"] },
+    { title: "Student visa requirements - Fee Paying Student Visa", items: ["Valid passport", "Offer of Place from an approved education provider", "Tuition fee payment evidence or applicable payment arrangements", "Financial evidence for living expenses", "Financial sponsorship or education loan documents, if applicable", "Evidence of genuine study intentions", "Medical and travel insurance requirements", "Medical examination and police clearance, where required", "Evidence of onward travel or sufficient funds"] },
+    { title: "Scholarship opportunities", items: ["University scholarships", "International student scholarships", "Academic merit-based scholarships", "Undergraduate and postgraduate tuition fee scholarships"] },
+  ] },
+};
+
 const fields = [
   ["fullName", "Full name", "text", "Your full name"],
   ["whatsappNumber", "WhatsApp number", "tel", "+91 00000 00000"],
@@ -415,9 +454,9 @@ export default function Home() {
             to <em>Australia.</em>
           </h2>
           <p>
-            Whether you are visiting, reuniting with family, or exploring
-            permanent residency, Merit helps you understand your visa options
-            and requirements.
+With extensive expertise in Australian migration and the professional support of our Australia-based Registered Migration Agents (MARA), we help you identify the most suitable visa and permanent residency (PR) pathways.
+
+Our team works closely with you to assess your eligibility, develop a personalised migration strategy and guide you through every stage of your Australian migration journey with confidence.
           </p>
         </div>
         <div className="migration-grid">
@@ -654,17 +693,18 @@ export default function Home() {
               Study in <em>{selectedDestination.name}</em>
             </h2>
             <p className="modal-summary">
-              A clear, guided route from your first conversation to your first
-              day in {selectedDestination.name}.
+              A practical guide to studying in {selectedDestination.name}. Requirements can vary by institution and applicant profile.
             </p>
-            <ol className="modal-process">
-              {selectedDestination.process.map((step, index) => (
-                <li key={step}>
-                  <span>0{index + 1}</span>
-                  <strong>{step}</strong>
-                </li>
+            <p className="guide-intake"><strong>Major intakes</strong> {countryGuides[selectedDestination.id].intakes}</p>
+            <div className="guide-accordions">
+              {countryGuides[selectedDestination.id].sections.map((section, index) => (
+                <details key={section.title} open={index === 0}>
+                  <summary><span>0{index + 1}</span><strong>{section.title}</strong><b>+</b></summary>
+                  <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                </details>
               ))}
-            </ol>
+            </div>
+            <p className="guide-disclaimer">Admission requirements, documentation, intake availability, scholarships and visa requirements may vary. Contact Merit for a personalised assessment.</p>
             <a
               className="button button-dark"
               href="#enquiry"
