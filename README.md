@@ -1,5 +1,28 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Enquiry form setup
+
+1. Create a Neon PostgreSQL database and add its connection string to `.env.local`:
+
+```bash
+DATABASE_URL=your_neon_connection_string
+```
+
+2. Run `db/schema.sql` in the Neon SQL Editor.
+
+3. Start the app with `npm run dev`. Form submissions are stored through `POST /api/enquiries`.
+
+## Admin dashboard
+
+The protected dashboard is available at `/admin`. Apply the Drizzle migration before first use:
+
+```bash
+npm run db:migrate
+npm run admin:create
+```
+
+`admin:create` interactively creates a bcrypt-hashed admin account. There is no public admin registration route. The dashboard includes enquiry statistics, search, status filters, detail views, status updates, and internal notes.
+
 ## Getting Started
 
 First, run the development server:
