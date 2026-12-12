@@ -14,3 +14,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (!updated[0]) return Response.json({ error: "Enquiry not found" }, { status: 404 });
   return Response.json({ enquiry: updated[0] });
 }
+
+export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const user = await getCurrentUser();
+  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const { id } = await params;
+  const deleted = await getDb().delete(enquiries).where(eq(enquiries.id, id)).returning({ id: enquiries.id });
+  if (!deleted[0]) return Response.json({ error: "Enquiry not found" }, { status: 404 });
+  return Response.json({ success: true });
+}
