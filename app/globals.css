@@ -1630,8 +1630,8 @@ h2 em,
 .migration-heading {
   align-items: end;
   display: grid;
-  gap: 10%;
-  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  grid-template-columns: 0.8fr 1.2fr;
   margin: 45px 0 45px;
 }
 .migration-heading h2 {
@@ -1650,7 +1650,7 @@ h2 em,
   font-size: 15px;
   line-height: 1.7;
   margin: 0;
-  max-width: 390px;
+  max-width: 570px;
 }
 .migration-grid {
   display: grid;
@@ -1937,4 +1937,6 @@ h2 em,
 .main-nav .nav-button:hover { color: #fff; }
 .main-nav .nav-button { transition: background .25s ease, transform .25s ease; }
 .main-nav .nav-button:hover { background: #2870a5; transform: translateY(-2px); }
+.migration-copy { align-self: end; display: grid; gap: 14px; grid-template-columns: 1fr; }.migration-copy p { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0; }
+@media (max-width: 800px) { .migration-copy { grid-template-columns: 1fr; margin-top: 28px; } }
 .hero .text-link:hover { border-color: var(--coral); color: var(--coral); }

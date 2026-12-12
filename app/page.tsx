@@ -453,11 +453,10 @@ export default function Home() {
             <br />
             to <em>Australia.</em>
           </h2>
-          <p>
-With extensive expertise in Australian migration and the professional support of our Australia-based Registered Migration Agents (MARA), we help you identify the most suitable visa and permanent residency (PR) pathways.
-
-Our team works closely with you to assess your eligibility, develop a personalised migration strategy and guide you through every stage of your Australian migration journey with confidence.
-          </p>
+          <div className="migration-copy">
+            <p>With extensive expertise in Australian migration and the professional support of our Australia-based Registered Migration Agents (MARA), we help you identify the most suitable visa and permanent residency (PR) pathways.</p>
+            <p>Our team works closely with you to assess your eligibility, develop a personalised migration strategy and guide you through every stage of your Australian migration journey with confidence.</p>
+          </div>
         </div>
         <div className="migration-grid">
           {[
