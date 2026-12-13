@@ -309,7 +309,11 @@ export default function Home() {
               <span>{destination.name}</span>
             </a>
           ))}
-          <Link className="nav-contact" href="/contact" onClick={() => setMenuOpen(false)}>
+          <Link
+            className="nav-contact"
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+          >
             <span>Contact us</span>
           </Link>
           <a
@@ -331,6 +335,12 @@ export default function Home() {
           <span />
         </button>
       </header>
+
+      <a className="back-to-top" href="#top" aria-label="Back to top">  
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 19V5M6.5 10.5 12 5l5.5 5.5" />
+        </svg>
+      </a>
 
       <section className="hero" id="top">
         <div className="hero-slideshow" aria-label="Study abroad destinations">
@@ -567,8 +577,17 @@ export default function Home() {
             to <em>Australia.</em>
           </h2>
           <div className="migration-copy">
-            <p>With extensive expertise in Australian migration and the professional support of our Australia-based Registered Migration Agents (MARA), we help you identify the most suitable visa and permanent residency (PR) pathways.</p>
-            <p>Our team works closely with you to assess your eligibility, develop a personalised migration strategy and guide you through every stage of your Australian migration journey with confidence.</p>
+            <p>
+              With extensive expertise in Australian migration and the
+              professional support of our Australia-based Registered Migration
+              Agents (MARA), we help you identify the most suitable visa and
+              permanent residency (PR) pathways.
+            </p>
+            <p>
+              Our team works closely with you to assess your eligibility,
+              develop a personalised migration strategy and guide you through
+              every stage of your Australian migration journey with confidence.
+            </p>
           </div>
         </div>
         <div className="migration-grid">
@@ -743,9 +762,9 @@ export default function Home() {
                 <p>
                   101, Icon Bellevue, Ramdas Sutrale Marg,
                   <br />
-                  Opp. ICICI Bank, Borivali West,
+                  Opp. ICICI Bank, Off Chandavarkar road,
                   <br />
-                  Mumbai, Maharashtra - 400092
+                   Borivali West, Mumbai, Maharashtra - 400092
                 </p>
                 <a
                   href="https://www.google.com/maps/search/?api=1&query=101+Icon+Bellevue+Ramdas+Sutrale+Marg+Borivali+West+Mumbai+400092"
@@ -801,16 +820,32 @@ export default function Home() {
             <br />
             Study · Work · Migrate
           </p>
-          <a className="footer-arrow" href="#top">
+          {/* <a className="footer-arrow" href="#top">
             Back to top ↑
-          </a>
+          </a> */}
         </div>
         <div className="footer-social" aria-label="Social media">
-          <a aria-label="Instagram" href="https://www.instagram.com/merit_studyabroadconsultant?avpt=MXhsNWJhbXE0bGw2NA%3D%3D&utm_source=qr&wa_status_inline=true" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="social-dot" /></svg>
+          <a
+            aria-label="Instagram"
+            href="https://www.instagram.com/merit_studyabroadconsultant?avpt=MXhsNWJhbXE0bGw2NA%3D%3D&utm_source=qr&wa_status_inline=true"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" className="social-dot" />
+            </svg>
           </a>
-          <a aria-label="Facebook" href="https://www.facebook.com/share/1DUSieEYiK/?mibextid=wwXIfr" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8.2v3H11v8" /></svg>
+          <a
+            aria-label="Facebook"
+            href="https://www.facebook.com/share/1DUSieEYiK/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8.2v3H11v8" />
+            </svg>
           </a>
         </div>
         <div className="footer-bottom">
@@ -844,18 +879,36 @@ export default function Home() {
               Study in <em>{selectedDestination.name}</em>
             </h2>
             <p className="modal-summary">
-              A practical guide to studying in {selectedDestination.name}. Requirements can vary by institution and applicant profile.
+              A practical guide to studying in {selectedDestination.name}.
+              Requirements can vary by institution and applicant profile.
             </p>
-            <p className="guide-intake"><strong>Major intakes</strong> {countryGuides[selectedDestination.id].intakes}</p>
+            <p className="guide-intake">
+              <strong>Major intakes</strong>{" "}
+              {countryGuides[selectedDestination.id].intakes}
+            </p>
             <div className="guide-accordions">
-              {countryGuides[selectedDestination.id].sections.map((section, index) => (
-                <details key={section.title} open={index === 0}>
-                  <summary><span>0{index + 1}</span><strong>{section.title}</strong><b>+</b></summary>
-                  <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                </details>
-              ))}
+              {countryGuides[selectedDestination.id].sections.map(
+                (section, index) => (
+                  <details key={section.title} open={index === 0}>
+                    <summary>
+                      <span>0{index + 1}</span>
+                      <strong>{section.title}</strong>
+                      <b>+</b>
+                    </summary>
+                    <ul>
+                      {section.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </details>
+                ),
+              )}
             </div>
-            <p className="guide-disclaimer">Admission requirements, documentation, intake availability, scholarships and visa requirements may vary. Contact Merit for a personalised assessment.</p>
+            <p className="guide-disclaimer">
+              Admission requirements, documentation, intake availability,
+              scholarships and visa requirements may vary. Contact Merit for a
+              personalised assessment.
+            </p>
             <a
               className="button button-dark"
               href="#enquiry"

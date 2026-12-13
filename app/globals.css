@@ -2272,3 +2272,45 @@ h2 em,
 .migration-copy { align-self: end; display: grid; gap: 14px; grid-template-columns: 1fr; }.migration-copy p { color: var(--muted); font-size: 15px; line-height: 1.7; margin: 0; }
 @media (max-width: 800px) { .migration-copy { grid-template-columns: 1fr; margin-top: 28px; } }
 .hero .text-link:hover { border-color: var(--coral); color: var(--coral); }
+.back-to-top {
+  align-items: center;
+  background: var(--coral);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  box-shadow: 0 10px 24px rgba(22, 69, 116, 0.22);
+  color: #fff;
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  position: fixed;
+  right: 22px;
+  transition: background 0.25s ease, transform 0.25s ease;
+  width: 48px;
+  z-index: 140;
+}
+.back-to-top:hover {
+  background: var(--ink);
+  transform: translateY(-4px);
+}
+.back-to-top:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.back-to-top svg {
+  fill: none;
+  height: 21px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 21px;
+}
+@media (max-width: 800px) {
+  .back-to-top {
+    bottom: max(18px, env(safe-area-inset-bottom));
+    height: 44px;
+    right: 16px;
+    width: 44px;
+  }
+}
