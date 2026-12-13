@@ -209,6 +209,7 @@ export default function Home() {
     (typeof destinations)[number] | null
   >(null);
   const [form, setForm] = useState<FormState>({});
+  const [phoneCopied, setPhoneCopied] = useState(false);
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -278,6 +279,12 @@ export default function Home() {
     } catch {
       setStatus("error");
     }
+  }
+
+  async function copyPhoneNumber() {
+    await navigator.clipboard.writeText("9082494191");
+    setPhoneCopied(true);
+    window.setTimeout(() => setPhoneCopied(false), 1800);
   }
 
   return (
@@ -825,6 +832,7 @@ export default function Home() {
           </a> */}
         </div>
         <div className="footer-social" aria-label="Social media">
+          <p>Connect Us</p>
           <a
             aria-label="Instagram"
             href="https://www.instagram.com/merit_studyabroadconsultant?avpt=MXhsNWJhbXE0bGw2NA%3D%3D&utm_source=qr&wa_status_inline=true"
@@ -847,10 +855,22 @@ export default function Home() {
               <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8.2v3H11v8" />
             </svg>
           </a>
+          <button
+            className="footer-whatsapp"
+            aria-label="Copy WhatsApp number 9082494191"
+            onClick={copyPhoneNumber}
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.4 19.2 7.5 16A7.5 7.5 0 1 1 10.1 18z" />
+              <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.5 1 1.3 1.7 2.3 2.1l.5-.6c.2-.2.4-.2.7-.1l1.3.6c.3.1.4.3.3.6-.2.8-.8 1.2-1.5 1.2-2.6-.1-5.7-2.8-5.8-5.3 0-.4.2-.8.5-1.1z" />
+            </svg>
+          </button>            <span>{phoneCopied ? "Copied" : ""}</span>
+
         </div>
         <div className="footer-bottom">
           <span>© 2026 MVES Merit Education &amp; Migration Services LLP</span>
-          <span>All rights reserved.</span>
+          <span>By Hiprav waghela</span>
         </div>
       </footer>
       {selectedDestination && (

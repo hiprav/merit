@@ -817,7 +817,7 @@ h2 em {
 .footer-top img {
   filter: brightness(0) invert(1);
   height: auto;
-  width: 150px;
+  width: 200px;
 }
 .footer-top p {
   color: #a8b4b4;
@@ -828,10 +828,19 @@ h2 em {
   margin: 0;
 }
 .footer-social {
+  align-items: center;
   display: flex;
   gap: 10px;
   justify-content: flex-end;
   margin-top: 24px;
+}
+.footer-social p {
+  color: #c6dced;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 8px 0 0;
+  text-transform: uppercase;
 }
 .footer-social a {
   align-items: center;
@@ -859,6 +868,28 @@ h2 em {
 }
 .footer-social a:hover {
   color: var(--coral);
+}
+.footer-social .footer-whatsapp {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  gap: 7px;
+  height: auto;
+  padding: 0;
+  width: auto;
+}
+.footer-whatsapp svg {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  height: 36px;
+  padding: 8px;
+  transition: color 0.25s ease;
+  width: 36px;
+}
+.footer-whatsapp span {
+  font-size: 11px;
+  letter-spacing: 0.04em;
 }
 .footer-arrow {
   color: var(--coral);
