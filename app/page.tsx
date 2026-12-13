@@ -362,9 +362,9 @@ export default function Home() {
             <a className="button button-dark" href="#destinations">
               Explore destinations <span>↓</span>
             </a>
-            <a className="text-link" href="#enquiry">
+            {/* <a className="text-link" href="#enquiry">
               Free profile assessment <span>↗</span>
-            </a>
+            </a> */}
           </div>
         </div>
         <div className="hero-slide-dots">
