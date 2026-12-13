@@ -70,7 +70,7 @@ const offices = {
   India: [
     [
       "Mumbai",
-      "101, Icon Bellevue, Ramdas Sutrale Marg, Opp. ICICI Bank, Off Chandavarkar Road, Borivali West, Mumbai 400092",
+      "101, Icon Bellevue, Ramdas Sutrale Marg, Opp ICICI Bank, Off Chandavarkar road, Borivali West, Mumbai 400092",
       "+91 90824 94191",
       "dhvani@meritservices.com.au",
     ],
@@ -184,6 +184,14 @@ export default function ContactPage() {
           <Link className="footer-arrow" href="/">
             Back to home ↑
           </Link>
+        </div>
+        <div className="footer-social" aria-label="Social media">
+          <a aria-label="Instagram" href="https://www.instagram.com/merit_studyabroadconsultant?avpt=MXhsNWJhbXE0bGw2NA%3D%3D&utm_source=qr&wa_status_inline=true" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="social-dot" /></svg>
+          </a>
+          <a aria-label="Facebook" href="https://www.facebook.com/share/1DUSieEYiK/?mibextid=wwXIfr" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8.2v3H11v8" /></svg>
+          </a>
         </div>
         <div className="footer-bottom">
           <span>© 2026 Merit Education &amp; Migration Services.</span>

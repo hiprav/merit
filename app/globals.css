@@ -450,6 +450,139 @@ h2 em {
   line-height: 1.6;
   margin: 0;
 }
+.partners {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  border-radius: 72px 72px 0 0;
+  overflow: hidden;
+  padding: 82px clamp(24px, 7vw, 110px) 74px;
+}
+.partners-inner {
+  margin: 0 auto;
+  max-width: 1440px;
+}
+.partners-heading {
+  display: block;
+  margin-bottom: 52px;
+}
+.partners-heading h2 {
+  font-size: clamp(38px, 4vw, 56px);
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+  margin: 0;
+}
+.partners-slider {
+  cursor: grab;
+  min-height: 156px;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+}
+.partners-track {
+  align-items: center;
+  display: flex;
+  min-height: 120px;
+  --partner-step: 4%;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  width: 500%;
+}
+.partners-track.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.partner-slide {
+  align-items: center;
+  display: grid;
+  flex: 0 0 20%;
+  gap: clamp(20px, 4vw, 74px);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-width: 0;
+}
+.partner-logo {
+  align-items: center;
+  display: flex;
+  flex: 0 0 4%;
+  flex-direction: column;
+  gap: 11px;
+  justify-content: center;
+  min-width: 0;
+  text-align: center;
+}
+.partner-mark {
+  color: var(--ink);
+  display: block;
+  font-size: clamp(21px, 2vw, 34px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.partner-name {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  max-width: 145px;
+  text-transform: uppercase;
+}
+.partner-logo-swinburne .partner-mark,
+.partner-logo-up .partner-mark,
+.partner-logo-cim .partner-mark {
+  color: #e14b3d;
+}
+.partner-logo-swinburne .partner-mark {
+  background: linear-gradient(90deg, #151515 0 46%, #e60012 46%);
+  color: white;
+  font-size: clamp(15px, 1.5vw, 25px);
+  letter-spacing: 0.02em;
+  padding: 13px 11px;
+}
+.partner-logo-victoria .partner-mark,
+.partner-logo-canberra .partner-mark,
+.partner-logo-london .partner-mark {
+  color: #111;
+}
+.partner-logo-tasmania .partner-mark {
+  color: #bc2d21;
+  font-family: Georgia, serif;
+}
+.partner-logo-charles-sturt .partner-mark,
+.partner-logo-ihm .partner-mark {
+  color: #d56a1d;
+}
+.partner-logo-tastafe .partner-mark,
+.partner-logo-vit .partner-mark {
+  color: #d8851a;
+}
+.partner-logo-acknowledge .partner-mark,
+.partner-logo-sche .partner-mark {
+  color: #164574;
+}
+.partner-logo-koi .partner-mark,
+.partner-logo-imc .partner-mark {
+  color: #16728b;
+}
+.partner-dots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 26px;
+}
+.partner-dots button {
+  background: var(--line);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 6px;
+  padding: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+  width: 6px;
+}
+.partner-dots button.is-active {
+  background: var(--coral);
+  transform: scale(1.45);
+}
 .enquiry {
   background: var(--coral);
   display: grid;
@@ -586,6 +719,39 @@ h2 em {
   line-height: 1.2;
   margin: 0;
 }
+.footer-social {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.footer-social a {
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: var(--paper);
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  transition: color 0.25s ease;
+  width: 36px;
+}
+.footer-social svg {
+  fill: none;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  width: 18px;
+}
+.footer-social svg .social-dot {
+  fill: currentColor;
+  stroke: none;
+}
+.footer-social a:hover {
+  color: var(--coral);
+}
 .footer-arrow {
   color: var(--coral);
   font-size: 10px;
@@ -703,6 +869,37 @@ h2 em {
   .pathway-grid {
     margin-top: 45px;
   }
+  .partners {
+    border-radius: 38px 38px 0 0;
+    padding: 64px 24px 56px;
+  }
+  .partners-heading {
+    display: block;
+    margin-bottom: 38px;
+  }
+  .partners-heading h2 {
+    margin: 28px 0 18px;
+  }
+  .partners-heading p {
+    max-width: 340px;
+  }
+  .partners-slider {
+    min-height: 230px;
+  }
+  .partners-track {
+    min-height: 190px;
+    --partner-step: 2%;
+    width: 2500%;
+  }
+  .partner-logo {
+    flex-basis: 2%;
+  }
+  .partner-mark {
+    font-size: 24px;
+  }
+  .partner-name {
+    font-size: 8px;
+  }
   .steps {
     margin-top: 50px;
   }
@@ -723,6 +920,10 @@ h2 em {
   }
   .footer-top p {
     margin: 25px 0 40px;
+  }
+  .footer-social {
+    justify-content: flex-start;
+    margin: 24px 0 38px;
   }
   .footer-bottom {
     gap: 12px;
@@ -745,16 +946,19 @@ h2 em {
 
 /* Rounded surfaces and softer controls keep the destination-led layout approachable. */
 .site-header {
-  background: rgba(245, 244, 239, 0.88);
+  background: #fff;
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(23, 44, 49, 0.08);
+}
+.contact-header {
+  background: #fff;
 }
 .brand {
   border-radius: 16px;
   padding: 7px 11px;
 }
 .main-nav {
-  background: rgba(255, 255, 255, 0.58);
+  background: #fff;
   border: 1px solid rgba(23, 44, 49, 0.08);
   border-radius: 999px;
   padding: 6px 7px 6px 20px;

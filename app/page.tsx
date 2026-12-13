@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, PointerEvent, useEffect, useState } from "react";
 
 const destinations = [
   {
@@ -109,6 +109,46 @@ const destinations = [
   },
 ];
 
+const partnerSlides = [
+  [
+    ["SWINBURNE", "Swinburne University of Technology", "swinburne"],
+    ["VICTORIA", "Victoria University", "victoria"],
+    ["UC", "University of Canberra", "canberra"],
+    ["CSU", "Charles Sturt University", "charles-sturt"],
+    ["UTAS", "University of Tasmania", "tasmania"],
+  ],
+  [
+    ["UP", "UP Education", "up"],
+    ["TasTAFE", "TasTAFE", "tastafe"],
+    ["CIM", "Canterbury Institute of Management", "cim"],
+    ["IHM", "IHM Australia", "ihm"],
+    ["UTAS", "University of Tasmania", "tasmania"],
+  ],
+  [
+    ["CSU", "Charles Sturt University", "charles-sturt"],
+    ["UC", "University of Canberra", "canberra"],
+    ["SWINBURNE", "Swinburne University of Technology", "swinburne"],
+    ["VICTORIA", "Victoria University", "victoria"],
+    ["LMU", "London Metropolitan University", "london"],
+  ],
+  [
+    ["TasTAFE", "TasTAFE", "tastafe"],
+    ["UP", "UP Education", "up"],
+    ["VIT", "Victorian Institute of Technology", "vit"],
+    ["AE", "Acknowledge Education", "acknowledge"],
+    ["SCHE", "Southern Cross Education Institute", "sche"],
+  ],
+  [
+    ["KOI", "King's Own Institute", "koi"],
+    ["IMC", "Australian National Institute of Management and Commerce", "imc"],
+    ["CIM", "Canterbury Institute of Management", "cim"],
+    ["IHM", "IHM Australia", "ihm"],
+    ["LMU", "London Metropolitan University", "london"],
+  ],
+] as const;
+
+const partnerItems = partnerSlides.flat();
+
 const countryGuides: Record<string, { intakes: string; sections: { title: string; items: string[] }[] }> = {
   australia: { intakes: "February & July", sections: [
     { title: "Basic admission requirements", items: ["12th Standard for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "IELTS, PTE or accepted equivalent", "Course-specific academic requirements"] },
@@ -122,7 +162,7 @@ const countryGuides: Record<string, { intakes: string; sections: { title: string
     { title: "Student visa requirements - UK Student Visa", items: ["Valid passport", "Confirmation of Acceptance for Studies (CAS)", "Financial evidence for tuition fees and living expenses, where required", "Education loan or financial sponsorship documents, if applicable", "Tuberculosis (TB) test certificate, where required", "English language evidence, where required", "ATAS certificate for applicable courses", "Student visa application and Immigration Health Surcharge payment"] },
     { title: "Scholarship opportunities", items: ["University scholarships", "Academic merit-based scholarships", "International student tuition fee discounts", "Eligible postgraduate scholarships"] },
   ] },
-  usa: { intakes: "January & August/September; May at selected institutions", sections: [
+  usa: { intakes: "January, February & August Multiple intakes at selected institutions", sections: [
     { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "University-specific academic grades and GPA requirements", "IELTS, TOEFL, Duolingo or other accepted English language evidence", "SAT, ACT, GRE or GMAT, where required"] },
     { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree certificate and academic transcripts, if applicable", "English language test results", "SAT, ACT, GRE or GMAT results, if required", "Statement of Purpose or admission essays", "Letters of Recommendation (LOR)", "Updated resume (CV), where required", "Financial documents, where required"] },
     { title: "Student visa requirements - F-1 Visa", items: ["Valid passport", "Form I-20 issued by an SEVP-certified institution", "DS-160 confirmation page", "SEVIS I-901 fee payment receipt", "Visa application fee receipt and appointment confirmation", "Financial capacity and sponsorship evidence", "Academic qualifications and test results", "Evidence supporting temporary study intentions", "Visa interview, as required"] },
@@ -134,13 +174,13 @@ const countryGuides: Record<string, { intakes: string; sections: { title: string
     { title: "Student visa requirements - D-2 Visa", items: ["Valid passport", "Visa application form and photographs", "Certificate of Admission (CoA)", "University business registration certificate", "Apostilled academic documents, where required", "Bank balance certificate and financial evidence", "Financial sponsorship and family relationship documents, if applicable", "Tuition fee payment receipt, where required", "Tuberculosis (TB) test certificate, where required"] },
     { title: "Scholarship opportunities", items: ["University scholarships", "Academic merit-based scholarships", "Partial or full tuition fee scholarships, subject to eligibility", "English and Korean language proficiency-based scholarships"] },
   ] },
-  canada: { intakes: "January, May & September", sections: [
+  canada: { intakes: "January & September", sections: [
     { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate and diploma programmes", "Relevant bachelor's degree for postgraduate programmes", "Institution-specific academic grades", "IELTS, TOEFL, PTE or other accepted English language evidence", "Course-specific prerequisites and work experience, where required"] },
     { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree or diploma certificates and academic transcripts", "English language proficiency results", "Statement of Purpose (SOP), where required", "Updated resume (CV), where required", "Letters of Recommendation, where required", "Employment and study gap evidence, if applicable"] },
     { title: "Student visa requirements - Study Permit", items: ["Valid passport", "Letter of Acceptance (LOA) from a Designated Learning Institution (DLI)", "Provincial or Territorial Attestation Letter (PAL/TAL), where applicable", "Quebec Acceptance Certificate (CAQ), where applicable", "Financial evidence for tuition fees, living expenses and transportation", "Tuition fee payment or education loan evidence, if applicable", "Study plan or letter of explanation", "Biometrics and medical examination, where required", "Additional country-specific supporting documents"] },
     { title: "Scholarship opportunities", items: ["University and college scholarships", "International student entrance scholarships", "Academic merit-based scholarships", "Graduate research funding opportunities"] },
   ] },
-  "new-zealand": { intakes: "February/March & July; additional intakes at selected institutions", sections: [
+  "new-zealand": { intakes: "February & September additional intakes at selected institutions", sections: [
     { title: "Basic admission requirements", items: ["12th Standard or equivalent for undergraduate programmes", "Relevant bachelor's degree for postgraduate programmes", "Institution-specific academic grades", "IELTS, PTE, TOEFL or other accepted English language evidence", "Relevant work experience for selected programmes"] },
     { title: "Admission document checklist", items: ["Valid passport", "10th and 12th Standard marksheets and certificates", "Degree certificate and academic transcripts", "English language proficiency results", "Statement of Purpose (SOP), where required", "Updated resume (CV), where required", "Letters of Recommendation, where required", "Employment and study gap evidence, if applicable"] },
     { title: "Student visa requirements - Fee Paying Student Visa", items: ["Valid passport", "Offer of Place from an approved education provider", "Tuition fee payment evidence or applicable payment arrangements", "Financial evidence for living expenses", "Financial sponsorship or education loan documents, if applicable", "Evidence of genuine study intentions", "Medical and travel insurance requirements", "Medical examination and police clearance, where required", "Evidence of onward travel or sufficient funds"] },
@@ -159,6 +199,10 @@ type FormState = Record<string, string>;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activePartnerSlide, setActivePartnerSlide] = useState(0);
+  const [partnerStep, setPartnerStep] = useState(4);
+  const [partnerDrag, setPartnerDrag] = useState({ start: 0, offset: 0 });
+  const [isDraggingPartners, setIsDraggingPartners] = useState(false);
   const [activeDestination, setActiveDestination] = useState("");
   const [selectedDestination, setSelectedDestination] = useState<
     (typeof destinations)[number] | null
@@ -167,6 +211,46 @@ export default function Home() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
+
+  useEffect(() => {
+    const updatePartnerStep = () => setPartnerStep(window.innerWidth <= 800 ? 2 : 4);
+    updatePartnerStep();
+    window.addEventListener("resize", updatePartnerStep);
+    return () => window.removeEventListener("resize", updatePartnerStep);
+  }, []);
+
+  useEffect(() => {
+    if (isDraggingPartners) return;
+    const timer = window.setInterval(() => {
+      setActivePartnerSlide((current) => (current + 1) % partnerItems.length);
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, [isDraggingPartners]);
+
+  function startPartnerDrag(event: PointerEvent<HTMLDivElement>) {
+    setIsDraggingPartners(true);
+    setPartnerDrag({ start: event.clientX, offset: 0 });
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function movePartnerDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!isDraggingPartners) return;
+    setPartnerDrag((current) => ({ ...current, offset: event.clientX - current.start }));
+  }
+
+  function finishPartnerDrag() {
+    if (!isDraggingPartners) return;
+    if (Math.abs(partnerDrag.offset) > 55) {
+      setActivePartnerSlide((current) =>
+        partnerDrag.offset < 0
+          ? (current + 1) % partnerSlides.length
+          : (current - 1 + partnerItems.length) % partnerItems.length,
+      );
+    }
+    setIsDraggingPartners(false);
+    setPartnerDrag({ start: 0, offset: 0 });
+  }
 
   const update = (name: string, value: string) =>
     setForm((current) => ({ ...current, [name]: value }));
@@ -479,6 +563,37 @@ export default function Home() {
         </a>
       </section>
 
+      {/* <section className="partners" aria-labelledby="partners-title">
+        <div className="partners-inner">
+          <div className="partners-heading">
+            <h2 id="partners-title">Our Partners</h2>
+          </div>
+          <div
+            className="partners-slider"
+            onPointerCancel={finishPartnerDrag}
+            onPointerDown={startPartnerDrag}
+            onPointerMove={movePartnerDrag}
+            onPointerUp={finishPartnerDrag}
+            role="region"
+            aria-label="Our partner institutions"
+          >
+            <div
+              className={`partners-track${isDraggingPartners ? " is-dragging" : ""}`}
+              style={{
+                transform: `translate3d(calc(-${activePartnerSlide * partnerStep}% + ${partnerDrag.offset}px), 0, 0)`,
+              }}
+            >
+              {partnerItems.map(([shortName, name, tone], itemIndex) => (
+                <div className={`partner-logo partner-logo-${tone}`} aria-hidden={activePartnerSlide !== itemIndex} key={`${name}-${itemIndex}`}>
+                  <span className="partner-mark">{shortName}</span>
+                  <span className="partner-name">{name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section> */}
+
       <section className="enquiry section-pad" id="enquiry">
         <div className="enquiry-intro">
           <div className="section-label">05 / Let&apos;s talk</div>
@@ -661,8 +776,16 @@ export default function Home() {
             Back to top ↑
           </a>
         </div>
+        <div className="footer-social" aria-label="Social media">
+          <a aria-label="Instagram" href="https://www.instagram.com/merit_studyabroadconsultant?avpt=MXhsNWJhbXE0bGw2NA%3D%3D&utm_source=qr&wa_status_inline=true" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="social-dot" /></svg>
+          </a>
+          <a aria-label="Facebook" href="https://www.facebook.com/share/1DUSieEYiK/?mibextid=wwXIfr" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8.2v3H11v8" /></svg>
+          </a>
+        </div>
         <div className="footer-bottom">
-          <span>© 2026 Merit Education &amp; Migration Services.</span>
+          <span>© 2026 MVES Merit Education &amp; Migration Services LLP</span>
           <span>All rights reserved.</span>
         </div>
       </footer>
