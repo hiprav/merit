@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Merit India | Study Abroad & Australian Migration Consultants in Mumbai",
   description: "Explore study abroad opportunities in Australia, New Zealand, USA, UK, Canada and South Korea with Merit India. Get personalised education and Australian migration guidance in Mumbai.",
+  icons: {
+    icon: "/merit-fav.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
