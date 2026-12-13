@@ -199,6 +199,7 @@ type FormState = Record<string, string>;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [activePartnerSlide, setActivePartnerSlide] = useState(0);
   const [partnerStep, setPartnerStep] = useState(4);
   const [partnerDrag, setPartnerDrag] = useState({ start: 0, offset: 0 });
@@ -211,6 +212,14 @@ export default function Home() {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroSlide((current) => (current + 1) % 3);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const updatePartnerStep = () => setPartnerStep(window.innerWidth <= 800 ? 2 : 4);
@@ -242,9 +251,9 @@ export default function Home() {
   function finishPartnerDrag() {
     if (!isDraggingPartners) return;
     if (Math.abs(partnerDrag.offset) > 55) {
-      setActivePartnerSlide((current) =>
+        setActivePartnerSlide((current) =>
         partnerDrag.offset < 0
-          ? (current + 1) % partnerSlides.length
+          ? (current + 1) % partnerItems.length
           : (current - 1 + partnerItems.length) % partnerItems.length,
       );
     }
@@ -324,8 +333,17 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-orbit orbit-one" />
-        <div className="hero-orbit orbit-two" />
+        <div className="hero-slideshow" aria-label="Study abroad destinations">
+          {destinations.slice(0, 3).map((destination, index) => (
+            <div
+              aria-hidden={heroSlide !== index}
+              className={`hero-image-slide ${heroSlide === index ? "is-active" : ""}`}
+              key={destination.id}
+              style={{ backgroundImage: `url(${destination.image})` }}
+            />
+          ))}
+        </div>
+        <div className="hero-video-overlay" />
         <div className="hero-content">
           <p className="eyebrow">
             <span className="eyebrow-line" /> Merit Education &amp; Migration
@@ -348,6 +366,17 @@ export default function Home() {
               Free profile assessment <span>↗</span>
             </a>
           </div>
+        </div>
+        <div className="hero-slide-dots">
+          {["Australia", "New Zealand", "USA"].map((name, index) => (
+            <button
+              aria-label={`Show ${name} image`}
+              className={heroSlide === index ? "is-active" : ""}
+              key={name}
+              onClick={() => setHeroSlide(index)}
+              type="button"
+            />
+          ))}
         </div>
         <div className="hero-note">
           <span>Scroll to explore</span>

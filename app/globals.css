@@ -89,10 +89,118 @@ a {
   padding: 160px clamp(24px, 13vw, 210px) 110px;
   position: relative;
 }
+.hero-slideshow,
+.hero-video-overlay {
+  inset: 0;
+  position: absolute;
+}
+.hero-slideshow {
+  z-index: 0;
+}
+.hero-image-slide {
+  background-position: center;
+  background-size: cover;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 6s ease;
+}
+.hero-image-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-video {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+  z-index: 0;
+}
+.hero-video-overlay {
+  background: linear-gradient(90deg, rgba(8, 29, 48, 0.82) 0%, rgba(8, 29, 48, 0.54) 44%, rgba(8, 29, 48, 0.2) 100%);
+  z-index: 1;
+}
 .hero-content {
   max-width: 650px;
   position: relative;
   z-index: 1;
+}
+.hero-content,
+.hero-note {
+  color: white;
+  z-index: 2;
+}
+.hero-copy {
+  color: rgba(255, 255, 255, 0.82);
+}
+.hero .text-link {
+  border-color: white;
+}
+.hero .text-link:hover {
+  border-color: var(--coral);
+}
+.hero-gallery {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: none;
+  width: 43%;
+  z-index: 0;
+}
+.hero-slide {
+  background-position: center;
+  background-size: cover;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transform: scale(1.06);
+  transition: opacity 0.8s ease, transform 1.2s ease;
+}
+.hero-slide::after {
+  background: linear-gradient(180deg, transparent 45%, rgba(15, 32, 36, 0.7));
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero-slide span {
+  bottom: 66px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  left: 32px;
+  letter-spacing: 0.12em;
+  position: absolute;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.hero-slide-dots {
+  bottom: 28px;
+  display: flex;
+  gap: 7px;
+  left: 32px;
+  position: absolute;
+  z-index: 2;
+}
+.hero-slide-dots button {
+  background: rgba(255, 255, 255, 0.55);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 7px;
+  padding: 0;
+  width: 7px;
+}
+.hero-slide-dots button.is-active {
+  background: var(--coral);
+  transform: scale(1.35);
 }
 .eyebrow,
 .section-label {
@@ -806,6 +914,26 @@ h2 em {
   .hero {
     min-height: 680px;
     padding: 160px 24px 110px;
+  }
+  .hero-gallery {
+    bottom: 36px;
+    border-radius: 50%;
+    height: 270px;
+    right: -40px;
+    top: auto;
+    transform: rotate(4deg);
+    width: 270px;
+  }
+  .hero-slide span,
+  .hero-slide-dots {
+    left: 20px;
+  }
+  .hero-slide span {
+    bottom: 48px;
+    font-size: 9px;
+  }
+  .hero-slide-dots {
+    bottom: 20px;
   }
   .hero-orbit {
     height: 460px;
