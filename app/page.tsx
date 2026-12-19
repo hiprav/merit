@@ -197,6 +197,43 @@ const fields = [
 
 type FormState = Record<string, string>;
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["EducationalOrganization", "LocalBusiness"],
+      "@id": "#organization",
+      name: "Merit Education & Migration Services",
+      description:
+        "Study abroad consultancy in Mumbai providing education counselling, university admissions, scholarship guidance and student visa support.",
+      telephone: "+91 9082494191",
+      email: "india@meritservices.com.au",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "101, Icon Bellevue, Ramdas Sutrale Marg, Borivali West",
+        addressLocality: "Mumbai",
+        addressRegion: "Maharashtra",
+        postalCode: "400092",
+        addressCountry: "IN",
+      },
+      areaServed: "Mumbai",
+      sameAs: [
+        "https://www.instagram.com/merit_studyabroadconsultant",
+        "https://www.facebook.com/share/1DUSieEYiK/",
+      ],
+    },
+    {
+      "@type": "Service",
+      name: "Study Abroad Consulting",
+      provider: { "@id": "#organization" },
+      serviceType: "International education consultancy",
+      areaServed: "Mumbai",
+      description:
+        "Guidance to study in South Korea, Australia and the UK, including master's course selection, university applications and student visa preparation.",
+    },
+  ],
+};
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
@@ -289,6 +326,10 @@ export default function Home() {
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Merit Services home">
           <Image
@@ -523,8 +564,56 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="seo-programs section-pad" aria-labelledby="programs-title">
+        <div className="section-label">03 / Choose your destination</div>
+        <div className="seo-programs-heading">
+          <h2 id="programs-title">
+            Find the right course for your <em>next chapter.</em>
+          </h2>
+          <p>
+            Planning to study abroad from Mumbai? Merit helps you compare
+            universities, courses and entry requirements so you can make an
+            informed decision about your international education.
+          </p>
+        </div>
+        <div className="seo-program-grid">
+          <article>
+            <span>01</span>
+            <h3>Study in South Korea</h3>
+            <p>
+              Explore English-taught degrees, technology-focused universities
+              and scholarship opportunities in South Korea. We support your
+              application, documents and D-2 student visa preparation.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Study in Australia</h3>
+            <p>
+              Choose an Australian university or institution with guidance on
+              course selection, admission applications, scholarships and the
+              Subclass 500 student visa.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Study in the UK</h3>
+            <p>
+              Plan your UK education journey with support for university
+              applications, postgraduate options, financial documents and the
+              UK Student Visa process.
+            </p>
+          </article>
+        </div>
+        <p className="seo-programs-footer">
+          Looking for a master&apos;s in South Korea, a master&apos;s in
+          Australia or a master&apos;s in the UK? Share your academic profile
+          for personalised course and university guidance.
+        </p>
+      </section>
+
       <section className="pathway section-pad">
-        <div className="section-label">03 / Your pathway</div>
+        <div className="section-label">04 / Your pathway</div>
         <div className="pathway-heading">
           <h2>
             Clarity at every <em>step.</em>

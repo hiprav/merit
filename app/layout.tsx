@@ -13,8 +13,47 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Merit India | Study Abroad & Australian Migration Consultants in Mumbai",
-  description: "Explore study abroad opportunities in Australia, New Zealand, USA, UK, Canada and South Korea with Merit India. Get personalised education and Australian migration guidance in Mumbai.",
+  title: "Study Abroad Consultancy in Mumbai | Merit Education",
+  description:
+    "Merit is a study abroad consultancy in Mumbai helping students study in South Korea, Australia and the UK, including master's programs, admissions, scholarships and student visas.",
+  keywords: [
+    "Study Abroad",
+    "Study abroad Consultancy in Mumbai",
+    "Study in south korea",
+    "study in Australia",
+    "Study in UK",
+    "Master in South korea",
+    "master in australia",
+    "Master in UK",
+  ],
+  authors: [{ name: "Merit Education & Migration Services" }],
+  creator: "Merit Education & Migration Services",
+  publisher: "Merit Education & Migration Services",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    title: "Study Abroad Consultancy in Mumbai | Merit Education",
+    description:
+      "Personalised study abroad guidance from Mumbai for South Korea, Australia, the UK and more.",
+    siteName: "Merit Education & Migration Services",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Study Abroad Consultancy in Mumbai | Merit Education",
+    description:
+      "Personalised study abroad guidance from Mumbai for South Korea, Australia, the UK and more.",
+  },
   icons: {
     icon: "/merit-fav.png",
   },
